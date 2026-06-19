@@ -1,0 +1,30 @@
+3. Reuse your existing venv — no need to create a new one!
+Since your existing project already has XGBoost, Prophet, scikit-learn, pandas, plotly, gensim, spaCy and VADER installed, just activate the same venv:
+bash# If your venv is inside aus-social-services-ds:
+source ../aus-social-services-ds/venv/bin/activate
+
+# Or if it's somewhere else, just point to it:
+source /path/to/your/venv/bin/activate
+4. Install the two new packages this project needs
+bashpip install dash dash-bootstrap-components
+5. Drop your notebooks into the notebooks/ folder
+Copy all 7 .ipynb files you downloaded into aged-care-ds/notebooks/.
+6. Launch Jupyter
+bashjupyter notebook
+7. Run notebooks in order
+01 → 02 → 03 → 04 → 05 → 06 → 07
+Each notebook writes outputs that the next one reads, so the order matters.
+8. Run the dashboard (after notebook 07)
+bashpython app/dashboard.py
+# Then open: http://localhost:8050
+
+Your folder structure should look like this when done:
+aged-care-ds/
+├── notebooks/       ← 7 x .ipynb files
+├── data/
+│   ├── raw/         ← auto-created by notebook 02
+│   └── processed/   ← auto-created by notebook 04
+├── models/          ← auto-created by notebook 05
+├── reports/         ← auto-created by notebook 03
+└── app/
+    └── dashboard.py ← auto-created by notebook 07

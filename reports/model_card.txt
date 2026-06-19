@@ -1,0 +1,48 @@
+
+MODEL CARD - AGED CARE DEMAND RISK CLASSIFIER
+
+  Model name:     XGBoost Demand Risk Classifier (v1.0)
+  Model type:     Gradient Boosted Trees (XGBoost)
+  Task:           Multiclass classification (Low/Medium/High)
+  Geography:      SA2 regions, Australia (~2,454 regions)
+  Date trained:   2026
+
+  TRAINING DATA
+    ABS SEIFA 2021 (IRSD, IRSAD)
+    ABS Regional Population by Age & Sex 2024
+    ABS Population Projections Series B 2031/2041
+    AIHW GEN Aged Care Recipients 2024-25 (SA3 to SA2 distributed)
+    Level: SA2 aggregate - no individual records
+    Licence: CC BY 4.0 (all sources)
+
+  TARGET VARIABLE
+    demand_risk_label: High / Medium / Low
+    Derived from: growth rate x service gap x remoteness
+    Thresholds: fixed values (growth >=0.30, gap >=30.0)
+    Leakage prevention: rule features removed from training set
+
+  PERFORMANCE
+    5-Fold CV Accuracy:  83.3% +/- 0.8%
+    Macro AUC (OvR):     0.966
+    Test Accuracy:       87.0%
+    Explainability:      SHAP TreeExplainer (see Notebook 05)
+
+  INTENDED USE
+    YES  Regional infrastructure and workforce planning
+    YES  Budget allocation prioritisation across SA2 regions
+    NO   Individual care eligibility assessments
+    NO   Provider performance benchmarking
+
+  ETHICAL CONSIDERATIONS
+    - Remote/Indigenous communities may be underserved;
+      high risk scores should trigger MORE investment, not less
+    - IRSD is structural - disadvantage is systemic, not individual
+    - Projections assume ABS Series B (medium growth)
+    - AIHW data distributed SA3 to SA2 using pop_70plus weighting;
+      SA2-level precision is limited by this disaggregation
+
+  LIMITATIONS
+    - Supply features proxied from utilisation - no raw supply data at SA2
+    - No quarterly time series - snapshot data only (2024-25)
+    - SA2-level variation within SA3s estimated, not observed
+    - Does not model workforce supply constraints
